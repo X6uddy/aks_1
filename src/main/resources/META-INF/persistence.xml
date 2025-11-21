@@ -1,0 +1,13 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+    <persistence-unit name="libraryPU" transaction-type="JTA">
+        <jta-data-source>jdbc/postgresDS</jta-data-source>
+        <class>org.example.entity.Artist</class>
+        <class>org.example.entity.Picture</class>
+
+        <properties>
+            <!-- Мы создаём схему скриптом, автоDDL отключено -->
+            <property name="eclipselink.logging.level" value="FINE"/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+        </properties>
+    </persistence-unit>
+</persistence>

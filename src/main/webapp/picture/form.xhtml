@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="https://jakarta.ee/xml/ns/jakartaee"
+      xmlns:f="https://jakarta.ee/xml/ns/jakartaee">
+<h:head>
+    <title>Картина</title>
+</h:head>
+<h:body>
+    <h1>Картина</h1>
+    <h:form>
+        <h:panelGrid columns="2">
+            <h:outputLabel for="title" value="Название:" />
+            <h:inputText id="title" 
+                         value="#{pictureBean.picture.title}" 
+                         required="true" />
+
+            <h:outputLabel for="year" value="Год:" />
+            <h:inputText id="year" value="#{pictureBean.picture.year}" />
+
+            <h:outputLabel for="artist" value="Художник:" />
+            <h:selectOneMenu id="artist" value="#{pictureBean.picture.artist}">
+                <f:selectItems value="#{pictureBean.artists}" 
+                              var="a" 
+                              itemValue="#{a}" 
+                              itemLabel="#{a.fullName}" />
+            </h:selectOneMenu>
+        </h:panelGrid>
+
+        <h:commandButton value="Сохранить" action="#{pictureBean.save}" />
+        <h:link outcome="/picture/list.xhtml" value="Отмена" />
+    </h:form>
+</h:body>
+</html>
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="https://jakarta.ee/xml/ns/jakartaee"
+      xmlns:f="https://jakarta.ee/xml/ns/jakartaee">
+<h:head>
+    <title>Gallery</title>
+</h:head>
+<h:body>
+    <h1>Gallery</h1>
+
+    <h2>Художники</h2>
+    <h:dataTable value="#{artistBean.all}" var="a" border="1">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{a.id}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Имя</f:facet>
+            #{a.fullName}
+        </h:column>
+    </h:dataTable>
+
+    <h2>Картины</h2>
+    <h:dataTable value="#{pictureBean.all}" var="p" border="1">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{p.id}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Название</f:facet>
+            #{p.title}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Год</f:facet>
+            #{p.year}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Художник</f:facet>
+            #{p.artist.fullName}
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>

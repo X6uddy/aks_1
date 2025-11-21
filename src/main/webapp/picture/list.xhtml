@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="https://jakarta.ee/xml/ns/jakartaee"
+      xmlns:f="https://jakarta.ee/xml/ns/jakartaee">
+<h:head>
+    <title>Картины</title>
+</h:head>
+<h:body>
+    <h1>Картины</h1>
+    <h:form>
+        <h:commandLink value="Добавить" action="#{pictureBean.create}" />
+        <h:dataTable value="#{pictureBean.all}" var="p" border="1">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{p.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Название</f:facet>
+                #{p.title}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Год</f:facet>
+                #{p.year}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Художник</f:facet>
+                #{p.artist.fullName}
+            </h:column>
+            <h:column>
+                <h:commandLink value="Редактировать" action="#{pictureBean.edit(p.id)}" />
+                |
+                <h:commandLink value="Удалить" action="#{pictureBean.delete(p.id)}" />
+            </h:column>
+        </h:dataTable>
+        <h:link outcome="/index.xhtml" value="Назад" />
+    </h:form>
+</h:body>
+</html>
+
